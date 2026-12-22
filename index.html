@@ -316,6 +316,15 @@ body, body::before, .sheet, .reader { background: var(--bg); }
   .hero-portrait img { animation: none; transform: none; }
 }
 
+
+/* Компактное раскрытие пространств внутренней работы */
+.inner-overview{border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);margin:0 0 2rem;color:var(--muted)}
+.inner-overview summary,.project-details summary{cursor:pointer;list-style:none}.inner-overview summary::-webkit-details-marker,.project-details summary::-webkit-details-marker{display:none}
+.inner-overview summary{padding:1rem 0;display:flex;justify-content:space-between;align-items:center;color:var(--ash);font-size:.9rem;font-weight:600}.inner-overview summary span:after,.project-toggle:after{content:'+';font-size:1.4rem;font-weight:400}.inner-overview[open] summary span:after,.project-details[open] .project-toggle:after{content:'−'}
+.inner-overview>div{max-width:52rem;padding:0 0 .8rem;font-size:.95rem;line-height:1.8}.inner-overview p{margin:0 0 1rem}
+.inner-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.inner-card.project-details{display:block;min-height:0;padding:0}.project-details summary{position:relative;padding:clamp(1.3rem,2.5vw,2rem) 3rem clamp(1.3rem,2.5vw,2rem) clamp(1.3rem,2.5vw,2rem)}.project-details summary .mono{display:block;margin:0 0 .9rem}.project-details summary h3{margin:0;font-size:clamp(1.6rem,2.8vw,2.35rem)}.project-toggle{position:absolute;right:1.5rem;top:1.3rem;color:var(--ash)}.project-body{padding:0 clamp(1.3rem,2.5vw,2rem) clamp(1.5rem,2.5vw,2rem)}.project-body p{line-height:1.75;margin:0 0 1.2rem}.project-body .inner-tags{margin:0 0 1.4rem;padding:0}.project-details summary:focus-visible,.inner-overview summary:focus-visible{outline:2px solid var(--ash);outline-offset:-3px}
+@media(max-width:860px){.inner-cards{grid-template-columns:minmax(0,1fr)}.inner-card.project-details{min-height:0}.project-details summary{padding:1.2rem 3rem 1.2rem 1.2rem}.project-details summary .mono{font-size:.65rem;margin-bottom:.55rem}.project-details summary h3{font-size:1.65rem}.project-body{padding:0 1.2rem 1.4rem}.inner-overview{margin-bottom:1.4rem}.inner-overview>div{font-size:.9rem}}
+
 </style>
 </head>
 <body>
@@ -396,50 +405,25 @@ body, body::before, .sheet, .reader { background: var(--bg); }
       <div class="label"><b>02</b><span class="mono">Внутренняя работа</span></div>
       <div>
         <h2 class="rv">Внутренняя работа.<br><em>От понимания к практике.</em></h2>
-        <p class="lede rv">Четыре пространства для внутренней работы: изучать подходы, исследовать мышление, находить время для себя и задавать важные вопросы.</p>
-        <p class="inner-intro rv">Путь к себе × Лаборатория мышления × На орбите × Беседа с Сократом. Изучать, исследовать и иногда просто остановиться, чтобы посмотреть на происходящее с расстояния.</p>
-
+        <p class="lede rv">Четыре пространства, в которых можно изучать себя, исследовать мысли, найти опору и по-новому взглянуть на важные вопросы.</p>
+        <details class="inner-overview rv"><summary>Как устроены эти пространства <span aria-hidden="true"></span></summary><div><p>«Путь к себе» знакомит с идеями и практиками. «Лаборатория мышления» помогает рассмотреть конкретную ситуацию и собственные выводы. «На орбите» приглашает остановиться, а в беседе с Сократом можно исследовать вопрос через диалог.</p><p>Это не обязательная последовательность: начните с того, что нужно вам сейчас, и возвращайтесь к другим пространствам в своём темпе.</p></div></details>
         <div class="inner-cards rv">
-          <article class="inner-card">
-            <span class="mono">01 / Изучать и практиковать</span>
-            <h3>Путь к себе</h3>
-            <p>Материалы и практики для исследования себя и личностного развития.</p>
-            <div class="inner-tags" aria-label="Направления">
-              <span>Практики</span><span>ACT</span><span>КПТ</span><span>Гексафлекс</span><span>СМР</span>
-            </div>
-            <a class="btn" href="https://thejourneytooneself.vercel.app/" target="_blank" rel="noopener">Открыть журнал «Путь к себе» ↗</a>
-          </article>
-          <article class="inner-card">
-            <span class="mono">02 / Наблюдать и исследовать</span>
-            <h3>Лаборатория мышления</h3>
-            <p>Рабочее пространство для записи мыслей, наблюдения за ними, формулирования и разбора собственных мыслительных процессов.</p>
-            <div class="inner-tags" aria-label="Инструменты">
-              <span>Запись мыслей</span><span>Наблюдение</span><span>Разбор</span><span>Возврат к записям</span>
-            </div>
-            <div class="inner-actions">
-            <a class="btn" href="https://laboratoriya-myshleniya.vercel.app/" target="_blank" rel="noopener">Перейти в лабораторию ↗</a>
-              <a class="btn" href="https://gexoflex-smer.vercel.app/" target="_blank" rel="noopener">Практика ACT и дневник СМЭР ↗</a>
-            </div>
-          </article>
-          <article class="inner-card">
-            <span class="mono">03 / Остановиться и побыть с собой</span>
-            <h3>На орбите</h3>
-            <p>Интерактивное пространство для паузы: полёт у далёкой планеты, прогулка над городом, звуки и дневник.</p>
-            <div class="inner-tags" aria-label="Возможности">
-              <span>Орбита</span><span>Крыша</span><span>Звуки</span><span>Дневник</span>
-            </div>
-            <a class="btn" href="https://na-kryshe.vercel.app/" target="_blank" rel="noopener">Открыть пространство ↗</a>
-          </article>
-        </div>
-
-        <div class="inner-route rv">
-          <span class="mono">Логика маршрута</span>
-          <p>Понять подход → попробовать практику → зафиксировать опыт → исследовать изменения.</p>
-        </div>
-        <div class="inner-next rv">
-          <div><span class="mono">04 / Диалог и вопросы</span><h3>Беседа с Сократом</h3></div>
-          <p>ИИ-собеседник в образе Сократа: пространство для сократических вопросов, исследования своих мыслей и ценностей. Можно говорить голосом или писать.</p>
-          <a class="btn" href="https://laboratoriya-myshleniya.vercel.app/socrates" target="_blank" rel="noopener">Начать беседу ↗</a>
+          <details class="inner-card project-details" data-project>
+            <summary><span class="mono">01 / Изучать и практиковать</span><h3>Путь к себе</h3><span class="project-toggle" aria-hidden="true"></span></summary>
+            <div class="project-body"><p>Журнал о самопознании, философии и психологии: от истории идей до практики. Здесь можно познакомиться с подходами, попробовать упражнения и найти книги для дальнейшего чтения.</p><div class="inner-tags" aria-label="Направления"><span>Статьи</span><span>Практики</span><span>Библиотека</span></div><a class="btn" href="https://thejourneytooneself.vercel.app/" target="_blank" rel="noopener">Открыть журнал ↗</a></div>
+          </details>
+          <details class="inner-card project-details" data-project>
+            <summary><span class="mono">02 / Наблюдать и исследовать</span><h3>Лаборатория мышления</h3><span class="project-toggle" aria-hidden="true"></span></summary>
+            <div class="project-body"><p>Опишите жизненную ситуацию текстом или голосом и рассмотрите факты, мысли, чувства и возможные действия. ИИ помогает структурировать размышление и продолжить диалог.</p><div class="inner-tags" aria-label="Инструменты"><span>Ситуация</span><span>Мысли</span><span>Диалог</span></div><div class="inner-actions"><a class="btn" href="https://laboratoriya-myshleniya.vercel.app/" target="_blank" rel="noopener">Открыть лабораторию ↗</a><a class="btn" href="https://gexoflex-smer.vercel.app/" target="_blank" rel="noopener">ACT и дневник СМЭР ↗</a></div></div>
+          </details>
+          <details class="inner-card project-details" data-project>
+            <summary><span class="mono">03 / Остановиться и побыть с собой</span><h3>На орбите</h3><span class="project-toggle" aria-hidden="true"></span></summary>
+            <div class="project-body"><p>Атмосферное пространство для паузы: летайте у далёкой планеты или гуляйте над ночным городом, выбирайте звуки, записывайте мысли и наблюдайте, как они постепенно растворяются.</p><div class="inner-tags" aria-label="Возможности"><span>Орбита</span><span>Звуки</span><span>Дневник</span><span>Пауза</span></div><a class="btn" href="https://na-kryshe.vercel.app/" target="_blank" rel="noopener">Открыть пространство ↗</a></div>
+          </details>
+          <details class="inner-card project-details" data-project>
+            <summary><span class="mono">04 / Диалог и вопросы</span><h3>Беседа с Сократом</h3><span class="project-toggle" aria-hidden="true"></span></summary>
+            <div class="project-body"><p>Поговорите с ИИ-собеседником в образе Сократа. Он задаёт вопросы, которые помогают исследовать ситуацию, чувства, выбор и ценности. Можно писать, диктовать и включить озвучивание ответов.</p><div class="inner-tags" aria-label="Возможности"><span>Сократический диалог</span><span>Голос</span><span>Ценности</span></div><a class="btn" href="https://laboratoriya-myshleniya.vercel.app/socrates" target="_blank" rel="noopener">Начать беседу ↗</a></div>
+          </details>
         </div>
       </div>
     </div>
@@ -1129,5 +1113,6 @@ var NOIR = (function () {
   }
 })();
 </script>
+<script>if (window.matchMedia("(min-width: 861px)").matches) document.querySelectorAll("[data-project]").forEach(function (item) { item.open = true; });</script>
 </body>
 </html>
