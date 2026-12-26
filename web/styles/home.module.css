@@ -1,0 +1,322 @@
+
+/* КОНЦЕПЦИЯ
+   Философский журнал, набранный на тёмном металле. Главный образ: диск из точек (затмение), свет падает
+   с одной стороны, как мысль, которая освещает не всё. Структура строгая и видимая: тонкие линии,
+   нумерация разделов, моноширинные подписи. Заголовки крупные, как у Apple; стихи набраны антиквой.
+   Иллюстрации к стихам нарисованы кодом в стиле нуар: чёрный, графит, холодный белый свет. */
+.homePage {
+  --bg: #0d0e10;
+  --bg-2: #131417;
+  --bg-3: #1a1b1f;
+  --fg: #ebebec;
+  --muted: #8b8d94;
+  --dim: #5a5c63;
+  --line: #25272b;
+  --line-2: #373a40;
+  --ash: #d4d0c8;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: dark;
+}
+.homePage, .homePage :global(*) { box-sizing: border-box; }
+.homePage :global([hidden]) { display: none !important; }
+:global(html):has(.homePage) { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+.homePage { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+.homePage::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+.homePage :global(.in) { max-width: 76rem; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.homePage :global(a) { color: inherit; }
+.homePage :global(:focus-visible) { outline: 2px solid var(--ash); outline-offset: 3px; }
+.homePage::selection, .homePage :global(*::selection) { background: var(--ash); color: var(--bg); }
+.homePage :global(.mono) { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* Навигация */
+.homePage :global(.nav) { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(13, 14, 16, .72); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px); border-bottom: 1px solid var(--line); }
+.homePage :global(.nav .in) { display: flex; align-items: center; justify-content: space-between; height: 52px; }
+.homePage :global(.brand) { text-decoration: none; font-weight: 600; font-size: .95rem; letter-spacing: -.01em; }
+.homePage :global(.links) { display: flex; gap: 1.25rem; }
+.homePage :global(.links a) { text-decoration: none; font-size: .82rem; color: var(--muted); transition: color .25s; position: relative; padding: .2rem 0; white-space: nowrap; }
+.homePage :global(.links a span) { font-family: var(--mono); font-size: .62rem; color: var(--dim); margin-right: .35em; }
+.homePage :global(.links a:hover), .homePage :global(.links a.on) { color: var(--fg); }
+.homePage :global(.links a.on::after) { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: var(--ash); }
+.homePage :global(.burger) { display: none; background: none; border: 0; color: var(--fg); font: inherit; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; padding: .5rem 0; }
+.homePage :global(.sheet) { position: fixed; inset: 0; z-index: 40; background: var(--bg); padding: calc(env(safe-area-inset-top, 0px) + 5rem) max(20px, env(safe-area-inset-right, 0px)) 2rem max(20px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; overflow-y: auto; }
+.homePage :global(.sheet a) { text-decoration: none; font-size: clamp(1.6rem, 6.5vw, 2.2rem); font-weight: 600; letter-spacing: -.035em; padding: .3rem 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+.homePage :global(.sheet a span) { font-family: var(--mono); font-size: .7rem; color: var(--dim); letter-spacing: .1em; }
+
+/* Главная */
+.homePage :global(.hero) { position: relative; overflow: hidden; border-bottom: 1px solid var(--line-2); }
+.homePage :global(.hero canvas) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.homePage :global(.hero .in) { position: relative; padding-block: clamp(4rem, 11vw, 8.5rem) clamp(5rem, 11vw, 9rem); pointer-events: none; }
+.homePage :global(.hero .in > *) { pointer-events: auto; }
+.homePage :global(.hero h1) { font-size: clamp(3.4rem, 12.5vw, 10.5rem); line-height: .94; letter-spacing: -.055em; font-weight: 600; margin: 1.25rem 0 0; }
+.homePage :global(.hero h1 span) { display: block; }
+.homePage :global(.hero h1 .sec-line) { color: var(--muted); }
+.homePage :global(.manifest) { max-width: 27rem; margin: clamp(1.5rem, 4vw, 3rem) 0 0; font-family: var(--serif); font-size: clamp(1.45rem, 2.8vw, 2.05rem); line-height: 1.25; font-weight: 500; font-style: italic; color: var(--ash); }
+.homePage :global(.hero-foot) { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-top: clamp(2rem, 6vw, 4rem); }
+.homePage :global(.cue) { text-decoration: none; display: inline-flex; gap: .7rem; align-items: center; }
+.homePage :global(.cue i) { width: 2.5rem; height: 1px; background: var(--muted); display: block; transition: width .4s var(--ease); }
+.homePage :global(.cue:hover i) { width: 4rem; }
+
+/* Разделы */
+.homePage :global(.sec) { border-bottom: 1px solid var(--line-2); padding-block: clamp(4rem, 9vw, 8rem); }
+.homePage :global(.sec > .in) { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem 3rem; }
+.homePage :global(.label) { position: sticky; top: 5.5rem; align-self: start; display: flex; flex-direction: column; gap: .35rem; }
+.homePage :global(.label b) { font-family: var(--mono); font-weight: 500; font-size: .72rem; letter-spacing: .12em; color: var(--fg); }
+.homePage :global(.sec h2) { font-size: clamp(2.3rem, 6.5vw, 5rem); line-height: 1; letter-spacing: -.045em; font-weight: 600; margin: 0 0 clamp(1.5rem, 4vw, 3rem); text-wrap: balance; overflow-wrap: anywhere; }
+.homePage :global(.sec h2 em) { font-family: var(--serif); font-weight: 500; letter-spacing: -.02em; }
+.homePage :global(.lede) { font-size: clamp(1.2rem, 2.4vw, 1.65rem); line-height: 1.38; letter-spacing: -.015em; color: var(--ash); max-width: 38rem; margin: 0 0 clamp(2rem, 5vw, 4rem); font-weight: 400; }
+.homePage :global(.sub) { font-size: 1.1rem; font-weight: 600; letter-spacing: -.01em; margin: 0 0 1rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+
+.homePage :global(.view-top) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: end; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.homePage :global(.view-top .lede) { margin-bottom: 0; }
+.homePage :global(.portrait) { margin: 0; }
+.homePage :global(.portrait img) { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) contrast(1.04); border: 1px solid var(--line-2); background: var(--bg-2); }
+.homePage :global(.portrait figcaption) { margin-top: .6rem; }
+
+/* Таблицы-списки */
+.homePage :global(.rows) { border-top: 1px solid var(--line-2); margin: 0; padding: 0; list-style: none; }
+.homePage :global(.rows li) { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem 2rem; padding: 1.35rem 0; border-bottom: 1px solid var(--line); transition: padding .4s var(--ease), background .3s; }
+.homePage :global(.rows li:hover) { padding-left: .9rem; background: var(--bg-2); }
+.homePage :global(.rows .k) { font-weight: 600; letter-spacing: -.01em; }
+.homePage :global(.rows .v) { color: var(--muted); }
+.homePage :global(.rows + .sub), .homePage :global(.grid + .sub) { margin-top: clamp(2.5rem, 6vw, 4rem); }
+
+/* Ячейки-сетки */
+.homePage :global(.grid) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line-2); border-left: 1px solid var(--line-2); }
+.homePage :global(.grid.three) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.homePage :global(.cell) { --mx: 50%; --my: 50%; position: relative; padding: 1.75rem; min-height: 19rem; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; overflow: hidden; }
+.homePage :global(.cell::before) { content: ""; position: absolute; inset: 0; background: radial-gradient(18rem circle at var(--mx) var(--my), rgba(212, 208, 200, .09), transparent 65%); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.homePage :global(.cell:hover::before) { opacity: 1; }
+.homePage :global(.cell > *) { position: relative; }
+.homePage :global(.cell h3) { font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.04em; line-height: 1.05; margin: .5rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.homePage :global(.cell p) { margin: 0; color: var(--muted); max-width: 26rem; font-size: .98rem; line-height: 1.55; }
+.homePage :global(.cell .n) { display: flex; justify-content: space-between; gap: 1rem; }
+.homePage :global(.cell .tags) { color: var(--dim); }
+
+/* Философия */
+.homePage :global(.thinker q) { font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.25; color: var(--ash); quotes: "«" "»"; }
+.homePage :global(.thought) { border-top: 1px solid var(--line-2); padding-top: 1.5rem; margin-top: clamp(2.5rem, 6vw, 4rem); }
+.homePage :global(.thought blockquote) { margin: 1.25rem 0 1rem; font-family: var(--serif); font-size: clamp(1.9rem, 5vw, 3.5rem); line-height: 1.12; letter-spacing: -.01em; font-weight: 500; min-height: 6.5em; text-wrap: balance; transition: opacity .35s ease, transform .35s var(--ease); }
+.homePage :global(.thought blockquote.out) { opacity: 0; transform: translateY(8px); }
+.homePage :global(.thought .from) { display: block; margin-bottom: 1.5rem; }
+.homePage :global(.thought .from a) { color: var(--ash); text-decoration: none; border-bottom: 1px solid var(--line-2); }
+.homePage :global(.thought .from a:hover) { border-color: var(--ash); }
+.homePage :global(.thought-bar) { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+.homePage :global(.btn) { font: inherit; font-size: .9rem; color: var(--bg); background: var(--ash); border: 0; border-radius: 999px; padding: .65rem 1.3rem; cursor: pointer; transition: transform .25s var(--ease), background .25s; text-decoration: none; display: inline-block; }
+.homePage :global(.btn:hover) { transform: translateX(3px); background: #fff; }
+.homePage :global(.btn.ghost) { background: transparent; color: var(--fg); border: 1px solid var(--line-2); }
+.homePage :global(.btn.ghost:hover) { background: transparent; border-color: var(--ash); }
+
+/* Литература */
+.homePage :global(.book) { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: center; }
+.homePage :global(.book .cover) { aspect-ratio: 2/3; display:block; max-width:15rem; width:100%; box-shadow:0 12px 30px #0004; transition: transform .45s var(--ease); }
+.homePage :global(.book .cover:hover) { transform:rotate(-1deg) translateY(-3px); }
+.homePage :global(.book .cover img) { display:block; width:100%; height:auto; outline:1px solid #ffffff20; outline-offset:-1px; }
+.homePage :global(.book .book-actions) { display:flex; align-items:center; gap:.65rem; flex-wrap:wrap; }
+.homePage :global(.book .book-actions a) { min-height:2.8rem; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
+.homePage :global(.book .more-poems) { display:inline-block; font-size:.94rem; margin-top:1.2rem; color:var(--muted); padding-bottom:.2rem; text-decoration:none; border-bottom:1px solid var(--line-2); }
+.homePage :global(.book .more-poems:hover) { color:var(--fg); }
+.homePage :global(.book a:focus-visible) { outline:2px solid var(--ash); outline-offset:4px; }
+@media (max-width: 860px) { .homePage :global(.book .cover) { width:min(64vw,15rem); justify-self:center; } }
+@media (max-width: 530px) { .homePage :global(.book .book-actions a) { flex:1; padding:.65rem .8rem; } .homePage :global(.book .book-actions a:first-child) { flex-basis:100%; } }
+.homePage :global(.book h3) { font-family: var(--serif); font-size: clamp(2.4rem, 5.5vw, 4.4rem); line-height: 1; font-weight: 500; margin: .6rem 0 1rem; letter-spacing: -.01em; }
+.homePage :global(.book p) { color: var(--muted); max-width: 32rem; margin: 0 0 1.25rem; }
+
+/* Корпус стихов */
+.homePage :global(.stats) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-2); border-left: 1px solid var(--line-2); margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.homePage :global(.stat) { padding: 1.25rem 1.25rem 1.4rem; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+.homePage :global(.stat b) { display: block; font-size: clamp(2rem, 4.5vw, 3.2rem); letter-spacing: -.04em; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.homePage :global(.motifs) { margin: 0 0 clamp(2.5rem, 6vw, 4.5rem); padding: 0; list-style: none; border-top: 1px solid var(--line-2); }
+.homePage :global(.motifs li) { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3rem; gap: 1rem; align-items: center; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.homePage :global(.motifs .bar) { height: 6px; background: var(--bg-3); position: relative; }
+.homePage :global(.motifs .bar i) { position: absolute; inset: 0 auto 0 0; background: var(--ash); width: 0; transition: width 1.2s var(--ease); }
+.homePage :global(.motifs.go .bar i) { width: var(--w); }
+.homePage :global(.motifs .num) { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.homePage :global(.notes) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem; margin: 0 0 clamp(3rem, 7vw, 5rem); }
+.homePage :global(.notes p) { margin: .35rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+.homePage :global(.cycle) { margin-top: clamp(3rem, 7vw, 5.5rem); }
+.homePage :global(.cycle-head) { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem 2rem; align-items: baseline; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-2); margin-bottom: 1.5rem; }
+.homePage :global(.cycle-head h3) { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.01em; }
+.homePage :global(.cycle-head p) { grid-column: 2; margin: .5rem 0 0; color: var(--muted); max-width: 40rem; }
+.homePage :global(.pgrid) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.homePage :global(.pcard) { display: flex; flex-direction: column; gap: .8rem; text-decoration: none; min-width: 0; }
+.homePage :global(.pcard .pic) { aspect-ratio: 16 / 9; background: var(--bg-2); border: 1px solid var(--line); overflow: hidden; position: relative; }
+.homePage :global(.pcard canvas) { width: 100%; height: 100%; display: block; transition: transform .8s var(--ease), filter .5s; filter: brightness(.88); }
+.homePage :global(.pcard:hover canvas) { transform: scale(1.045); filter: brightness(1.08); }
+.homePage :global(.pcard h4) { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.1; letter-spacing: -.005em; display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; overflow-wrap: anywhere; }
+.homePage :global(.pcard h4 i) { font-style: normal; font-family: var(--mono); font-size: .8rem; color: var(--dim); transition: transform .3s var(--ease), color .3s; }
+.homePage :global(.pcard:hover h4 i) { transform: translateX(4px); color: var(--ash); }
+
+.homePage :global(.preface) { margin: 0 0 clamp(2.5rem, 6vw, 4rem); }
+.homePage :global(.pre-grid) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-2); border-left: 1px solid var(--line-2); margin-top: 1rem; }
+.homePage :global(.pre-grid article) { padding: 1.75rem 1.5rem 1rem; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); min-width: 0; }
+.homePage :global(.pre-grid h3) { font-family: var(--serif); font-weight: 500; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1; margin: 0 0 1.25rem; letter-spacing: -.005em; }
+.homePage :global(.pre-grid .ptext) { font-size: clamp(1.15rem, 1.7vw, 1.3rem); }
+
+/* Окно чтения стихотворения */
+.homePage :global(.reader:focus) { outline: none; }
+.homePage :global(.reader) { position: fixed; inset: 0; z-index: 100; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; }
+.homePage :global(.rbar) { position: sticky; top: 0; z-index: 2; background: rgba(13, 14, 16, .8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.homePage :global(.rbar .in) { display: flex; justify-content: space-between; align-items: center; height: 52px; gap: 1rem; }
+.homePage :global(.rbar a), .homePage :global(.rbar button) { font: inherit; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fg); background: none; border: 0; cursor: pointer; text-decoration: none; padding: .5rem 0; }
+.homePage :global(.rbar a:hover), .homePage :global(.rbar button:hover) { color: var(--ash); }
+.homePage :global(.rimg) { display: block; width: 100%; height: auto; max-height: 68vh; object-fit: cover; background: #000; border-bottom: 1px solid var(--line-2); }
+.homePage :global(.rbody) { max-width: 46rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4rem) max(20px, env(safe-area-inset-left, 0px)) clamp(3rem, 8vw, 6rem) max(20px, env(safe-area-inset-right, 0px)); }
+.homePage :global(.rbody h2) { font-family: var(--serif); font-weight: 500; font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1; letter-spacing: -.015em; margin: .8rem 0 1rem; text-wrap: balance; overflow-wrap: anywhere; }
+.homePage :global(.rtags) { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.homePage :global(.rtags span) { border: 1px solid var(--line-2); border-radius: 999px; padding: .2rem .75rem; }
+.homePage :global(.ptext) { font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 1.75rem); line-height: 1.5; max-width: 36rem; }
+.homePage :global(.ptext p) { margin: 0 0 1.5em; }
+.homePage :global(.ptext span) { display: block; padding-left: 1.6em; text-indent: -1.6em; }
+.homePage :global(.ptext p.num) { font-family: var(--mono); font-size: .75rem; letter-spacing: .14em; color: var(--muted); margin: 2.2em 0 1em; }
+.homePage :global(.rnav) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(3rem, 7vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--line-2); }
+.homePage :global(.rnav a) { text-decoration: none; display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.homePage :global(.rnav a:last-child) { text-align: right; }
+.homePage :global(.rnav strong) { font-family: var(--serif); font-weight: 500; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.15; overflow-wrap: anywhere; }
+.homePage :global(.rnav a:hover strong) { color: var(--ash); }
+.homePage :global(.src-hidden) { display: none; }
+
+/* Контакты */
+.homePage :global(.big) { display: block; font-size: clamp(1.7rem, 6vw, 4.4rem); letter-spacing: -.045em; font-weight: 600; line-height: 1.05; text-decoration: none; overflow-wrap: anywhere; transition: color .3s; }
+.homePage :global(.big:hover) { color: var(--ash); }
+.homePage :global(.copyrow) { display: flex; align-items: center; gap: 1rem; margin: 1.25rem 0 0; flex-wrap: wrap; }
+.homePage :global(.socials) { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+.homePage :global(.socials a) { display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 1.15rem; font-weight: 500; transition: padding .35s var(--ease), color .3s; }
+.homePage :global(.socials a:hover) { padding-left: .8rem; color: var(--ash); }
+.homePage :global(.socials a span) { color: var(--muted); font-family: var(--mono); font-size: .8rem; overflow-wrap: anywhere; text-align: right; }
+.homePage :global(footer) { padding-block: 2.25rem calc(2.25rem + env(safe-area-inset-bottom, 0px)); }
+.homePage :global(footer .in) { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+/* Появление при прокрутке: текст виден сразу, лишь слегка сдвигается */
+.homePage :global(.rv) { opacity: .3; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.homePage :global(.rv.in-view) { opacity: 1; transform: none; }
+
+@media (max-width: 1060px) {
+  .homePage :global(.links) { display: none; }
+  .homePage :global(.burger) { display: block; }
+}
+@media (max-width: 860px) {
+  .homePage :global(.sec > .in) { grid-template-columns: minmax(0, 1fr); }
+  .homePage :global(.label) { position: static; flex-direction: row; gap: 1rem; align-items: baseline; }
+  .homePage :global(.grid), .homePage :global(.grid.three) { grid-template-columns: minmax(0, 1fr); }
+  .homePage :global(.cell) { min-height: 14rem; padding: 1.5rem; }
+  .homePage :global(.book) { grid-template-columns: minmax(0, 1fr); }
+  .homePage :global(.view-top) { grid-template-columns: minmax(0, 1fr); }
+  .homePage :global(.portrait) { max-width: 20rem; }
+  .homePage :global(.rows li) { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .homePage :global(.stats) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homePage :global(.notes) { grid-template-columns: minmax(0, 1fr); }
+  .homePage :global(.pre-grid) { grid-template-columns: minmax(0, 1fr); }
+  .homePage :global(.motifs li) { grid-template-columns: 7rem minmax(0, 1fr) 2.5rem; }
+  .homePage :global(.cycle-head) { grid-template-columns: minmax(0, 1fr); }
+  .homePage :global(.cycle-head p) { grid-column: 1; }
+  .homePage :global(.pgrid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homePage :global(.hero .in) { padding-bottom: 25rem; }
+  .homePage :global(.manifest) { max-width: 20rem; }
+}
+@media (max-width: 560px) {
+  .homePage :global(.pgrid) { grid-template-columns: minmax(0, 1fr); }
+  .homePage :global(.rnav) { grid-template-columns: minmax(0, 1fr); }
+  .homePage :global(.rnav a:last-child) { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(html):has(.homePage) { scroll-behavior: auto; }
+  .homePage :global(.rv) { opacity: 1; transform: none; transition: none; }
+  .homePage, .homePage :global(*) { transition-duration: .01ms !important; }
+}
+
+
+/* Единая система: Путь к себе × Лаборатория мышления */
+.homePage :global(.inner-work .lede) { max-width: 48rem; }
+.homePage :global(.inner-intro) { max-width: 52rem; color: var(--muted); font-size: 1.05rem; margin: -1rem 0 clamp(2rem, 5vw, 3.5rem); }
+.homePage :global(.inner-cards) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-2); border-left: 1px solid var(--line-2); }
+.homePage :global(.inner-card) { min-width: 0; min-height: 22rem; padding: clamp(1.4rem, 3vw, 2rem); border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); display: flex; flex-direction: column; align-items: flex-start; }
+.homePage :global(.inner-card .mono) { margin-bottom: 1.3rem; }
+.homePage :global(.inner-card h3) { margin: 0 0 1rem; font-size: clamp(1.8rem, 3.6vw, 2.7rem); letter-spacing: -.04em; line-height: 1.05; }
+.homePage :global(.inner-card p) { margin: 0 0 1.5rem; max-width: 31rem; color: var(--muted); }
+.homePage :global(.inner-tags) { display: flex; flex-wrap: wrap; gap: .5rem; margin: auto 0 1.5rem; padding-top: 1.5rem; }
+.homePage :global(.inner-tags span) { border: 1px solid var(--line-2); padding: .25rem .65rem; color: var(--ash); font-size: .82rem; }
+.homePage :global(.inner-card .btn) { margin-top: auto; }
+.homePage :global(.inner-actions) { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: auto; align-items: center; }
+.homePage :global(.inner-actions .btn) { margin-top: 0; }
+.homePage :global(.inner-route) { margin-top: clamp(2rem, 5vw, 3.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line-2); }
+.homePage :global(.inner-route p) { margin: .65rem 0 0; color: var(--ash); font-family: var(--serif); font-size: clamp(1.35rem, 2.6vw, 1.8rem); }
+.homePage :global(.inner-next) { margin-top: 2rem; padding: 1.25rem 1.5rem; border: 1px solid var(--line-2); display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.homePage :global(.inner-next h3) { margin: .35rem 0 0; font-size: 1.35rem; font-weight: 500; }
+.homePage :global(.inner-next p) { margin: 0; color: var(--muted); font-size: .9rem; }
+@media (max-width: 860px) { .homePage :global(.inner-cards) { grid-template-columns: minmax(0, 1fr); } .homePage :global(.inner-card) { min-height: 19rem; } }
+
+
+
+/* Та же графитово-чёрная гамма, но выше яркость и контраст */
+.homePage {
+  --bg: #0d0e10;
+  --bg-2: #151619;
+  --bg-3: #202126;
+  --fg: #f2f2f3;
+  --muted: #b0b2b9;
+  --dim: #858891;
+  --line: #303238;
+  --line-2: #484b53;
+  --ash: #e0ddd5;
+  color-scheme: dark;
+}
+.homePage, .homePage::before, .homePage :global(.sheet), .homePage :global(.reader) { background: var(--bg); }
+.homePage :global(.nav) { background: rgba(13, 14, 16, .88); }
+.homePage :global(.rbar) { background: rgba(13, 14, 16, .92); }
+.homePage :global(.hero) { background: linear-gradient(135deg, #111215 0%, #17191d 100%); }
+.homePage :global(.hero h1 .sec-line) { color: #b0b2b9; }
+.homePage :global(.manifest), .homePage :global(.lede), .homePage :global(.thinker q), .homePage :global(.thought blockquote) { color: #e0ddd5; }
+.homePage :global(.cell::before) { background: radial-gradient(18rem circle at var(--mx) var(--my), rgba(224, 221, 213, .15), transparent 68%); }
+.homePage :global(.rows li:hover) { background: #17191d; }
+.homePage :global(.btn) { color: #111215; background: #e0ddd5; }
+.homePage :global(.btn:hover) { background: #f0eee9; }
+.homePage :global(.btn.ghost) { color: var(--fg); border-color: var(--line-2); }
+.homePage :global(.portrait img) { filter: grayscale(1) contrast(1.12) brightness(1.12); background: var(--bg-2); }
+.homePage :global(.pcard .pic) { background: #151619; border-color: var(--line-2); }
+.homePage :global(.pcard canvas) { filter: brightness(1.12) contrast(1.12); }
+.homePage :global(.pcard:hover canvas) { filter: brightness(1.2) contrast(1.14); }
+.homePage :global(.hero canvas) { filter: brightness(1.2) contrast(1.1); }
+.homePage :global(.rimg) { background: #08090a; }
+.homePage :global(.rv) { opacity: .72; }
+.homePage :global(.rv.in-view) { opacity: 1; }
+.homePage::selection, .homePage :global(*::selection) { background: #d0ccc2; color: #0d0e10; }
+.homePage :global(:focus-visible) { outline-color: #e0ddd5; }
+.homePage :global(.inner-card), .homePage :global(.pre-grid article) { background: rgba(255, 255, 255, .015); }
+.homePage :global(.inner-card:hover), .homePage :global(.pre-grid article:hover) { background: rgba(255, 255, 255, .045); }
+
+/* Авторский портрет внутри затмения: оригинальная фотография и живой свет. */
+.homePage :global(.hero .in) { z-index: 2; }
+.homePage :global(.hero canvas) { z-index: 0; pointer-events: none; }
+.homePage :global(.hero-portrait) { position: absolute; z-index: 1; margin: 0; left: var(--photo-x, 77%); top: var(--photo-y, 50%); width: var(--photo-size, min(32vw, 400px)); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden; pointer-events: none; -webkit-mask-image: radial-gradient(circle, #000 0%, #000 65%, #000b 80%, transparent 100%); mask-image: radial-gradient(circle, #000 0%, #000 65%, #000b 80%, transparent 100%); }
+.homePage :global(.hero-portrait img) { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; filter: grayscale(1) brightness(1.42) contrast(1.05); transform: scale(1.025); animation: portrait-breathe 10s ease-in-out infinite alternate; }
+@keyframes portrait-breathe { from { transform: scale(1.025) translateY(.25%); filter: grayscale(1) brightness(1.36) contrast(1.05); } to { transform: scale(1.085) translateY(1%); filter: grayscale(1) brightness(1.53) contrast(1.05); } }
+.homePage :global(.view-top) { display: block; }
+@media (min-width: 860px) {
+  .homePage :global(.hero h1) { font-size: clamp(3.4rem, 8.7vw, 7.65rem); }
+  .homePage :global(.hero .in > *) { max-width: 55%; }
+  .homePage :global(.hero .in > .manifest) { max-width: min(27rem, 48%); }
+}
+@media (max-width: 859px) {
+  .homePage :global(.hero .in) { padding-bottom: clamp(18rem, calc(80vw + 4.5rem), 28rem); }
+  .homePage :global(.hero-portrait) { left: var(--photo-x, 50%); top: var(--photo-y, 78%); width: var(--photo-size, min(64vw, 290px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .homePage :global(.hero-portrait img) { animation: none; transform: none; }
+}
+
+
+/* Компактное раскрытие пространств внутренней работы */
+.homePage :global(.inner-overview){border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);margin:0 0 2rem;color:var(--muted)}
+.homePage :global(.inner-overview summary), .homePage :global(.project-details summary){cursor:pointer;list-style:none}.homePage :global(.inner-overview summary::-webkit-details-marker), .homePage :global(.project-details summary::-webkit-details-marker){display:none}
+.homePage :global(.inner-overview summary){padding:1rem 0;display:flex;justify-content:space-between;align-items:center;color:var(--ash);font-size:.9rem;font-weight:600}.homePage :global(.inner-overview summary span:after), .homePage :global(.project-toggle:after){content:'+';font-size:1.4rem;font-weight:400}.homePage :global(.inner-overview[open] summary span:after), .homePage :global(.project-details[open] .project-toggle:after){content:'−'}
+.homePage :global(.inner-overview>div){max-width:52rem;padding:0 0 .8rem;font-size:.95rem;line-height:1.8}.homePage :global(.inner-overview p){margin:0 0 1rem}
+.homePage :global(.inner-cards){grid-template-columns:repeat(2,minmax(0,1fr))}.homePage :global(.inner-card.project-details){display:block;min-height:0;padding:0}.homePage :global(.project-details summary){position:relative;padding:clamp(1.3rem,2.5vw,2rem) 3rem clamp(1.3rem,2.5vw,2rem) clamp(1.3rem,2.5vw,2rem)}.homePage :global(.project-details summary .mono){display:block;margin:0 0 .9rem}.homePage :global(.project-details summary h3){margin:0;font-size:clamp(1.6rem,2.8vw,2.35rem)}.homePage :global(.project-toggle){position:absolute;right:1.5rem;top:1.3rem;color:var(--ash)}.homePage :global(.project-body){padding:0 clamp(1.3rem,2.5vw,2rem) clamp(1.5rem,2.5vw,2rem)}.homePage :global(.project-body p){line-height:1.75;margin:0 0 1.2rem}.homePage :global(.project-body .inner-tags){margin:0 0 1.4rem;padding:0}.homePage :global(.project-details summary:focus-visible), .homePage :global(.inner-overview summary:focus-visible){outline:2px solid var(--ash);outline-offset:-3px}
+@media(max-width:860px){.homePage :global(.inner-cards){grid-template-columns:minmax(0,1fr)}.homePage :global(.inner-card.project-details){min-height:0}.homePage :global(.project-details summary){padding:1.2rem 3rem 1.2rem 1.2rem}.homePage :global(.project-details summary .mono){font-size:.65rem;margin-bottom:.55rem}.homePage :global(.project-details summary h3){font-size:1.65rem}.homePage :global(.project-body){padding:0 1.2rem 1.4rem}.homePage :global(.inner-overview){margin-bottom:1.4rem}.homePage :global(.inner-overview>div){font-size:.9rem}}
+
+
+.homePage {min-height:100vh;}
+/* Keep the legacy border-box grid even when the CSS optimizer merges root declarations. */
+.homePage :global(*:not(html)) { box-sizing: border-box; }
