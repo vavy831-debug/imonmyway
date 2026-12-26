@@ -19,7 +19,7 @@ export function poems():Poem[] {
 }
 export function prefaces():Preface[] {return site.sections.poems.preface.map(slug=>json<Preface>('preface/'+slug+'.json'));}
 export function document<T>(file:string):{meta:T; body:string} {
-  const text=fs.readFileSync(path.join(dir,file),'utf8');
+  const text=fs.readFileSync(path.join(dir,file),'utf8').replace(/\r\n/g, '\n');
   const m=text.match(/^---\n([\s\S]*?)\n---\n\n([\s\S]*)$/);
   if(!m)throw new Error('Missing metadata: '+file);
   return {meta:JSON.parse(m[1]) as T,body:m[2].trimEnd()};
