@@ -1,0 +1,5 @@
+.poemPage{margin:0;background:#101112;color:#e7e5e1;font:20px/1.7 Georgia,serif}.poemPage :global(main){max-width:760px;margin:auto;padding:5rem 1.5rem}.poemPage :global(a){color:#c8bba4}.poemPage :global(nav), .poemPage :global(small){font:15px/1.6 Arial,sans-serif}.poemPage :global(h1){font-weight:normal;font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.1}.poemPage :global(article){margin:3rem 0}.poemPage :global(article span){display:block}.poemPage :global(article p){margin:1.5em 0}
+.poemPage {min-height:100vh;}
+.poemPage :global(.poem-art) { margin-top:2rem; }
+.poemPage :global(.poem-art summary) {cursor:pointer;font:15px/1.6 Arial,sans-serif;color:#c8bba4;}
+.poemPage :global(.poem-illustration) {width:100%;height:auto;margin-top:1rem;display:block;}

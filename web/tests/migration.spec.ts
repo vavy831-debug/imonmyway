@@ -1,0 +1,46 @@
+import {test,expect} from '@playwright/test';
+import fs from 'node:fs';
+const site=JSON.parse(fs.readFileSync('content/site.json','utf8')) as {poemOrder:string[]};
+const aegean=JSON.parse(fs.readFileSync('content/poems/aegean.json','utf8')) as {title:string;body:string};
+test('homepage, routes, and the procedural illustration',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',err=>errors.push(err.message));
+ await page.goto('/');
+ await expect(page.locator('main > section')).toHaveCount(10);
+ await expect(page.locator('.pcard')).toHaveCount(23);
+ await page.locator('#poems').scrollIntoViewIfNeeded();
+ const card=page.locator('a.pcard').first();await card.scrollIntoViewIfNeeded();
+ await expect.poll(()=>card.locator('canvas').evaluate((c:HTMLCanvasElement)=>c.getContext('2d')!.getImageData(100,100,1,1).data[3])).toBe(255);
+ await card.click();await expect(page).toHaveURL(/\/poems\/aegean$/);
+ await expect(page.locator('h1')).toHaveText(aegean.title);
+ const stanzas=await page.locator('article p').evaluateAll(ps=>ps.map(p=>Array.from(p.querySelectorAll('span')).map(s=>s.textContent).join('\n')).join('\n\n'));
+ expect(stanzas).toBe(aegean.body);
+ expect(errors).toEqual([]);
+});
+test('book controls, saved settings, chapter navigation and downloads',async({page,request})=>{
+ await page.goto('/itaka');
+ await expect(page.locator('h1')).toHaveText('Маленькая Итака');
+ await expect(page.locator('main h2')).toHaveCount(21);
+ await page.getByRole('button',{name:'Увеличить шрифт'}).click();
+ await page.getByRole('button',{name:'Переключить тему'}).click();
+ await expect(page.getByRole('button',{name:'Переключить тему'})).toHaveText('День');
+ await page.reload();await expect(page.getByRole('button',{name:'Переключить тему'})).toHaveText('День');
+ expect(await page.evaluate(()=>localStorage.getItem('itaka-size'))).toBe('22');
+ await page.locator('summary').click();await page.getByRole('link',{name:'Глава 1. Две встречи: история одной души',exact:true}).click();
+ await expect(page).toHaveURL(/#b44$/);
+ await expect(page.locator('details')).not.toHaveAttribute('open','');
+ for(const p of ['/downloads/itaka.pdf','/downloads/itaka.fb2'])expect((await request.get(p)).ok()).toBeTruthy();
+});
+test('mobile menu, article and SEO',async({page,request})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/');
+ await page.getByRole('button',{name:'Меню'}).click();await expect(page.locator('#sheet')).toBeVisible();
+ await page.locator('#sheet a[href="#literature"]').click();await expect(page.locator('#sheet')).toBeHidden();
+ await expect(page.locator('body')).toHaveJSProperty('scrollWidth',390);
+ await page.goto('/articles/creator');await expect(page.locator('h1')).toHaveText('Когда творение перерастает творца');
+ await expect(page.locator('main p')).toHaveCount(223);
+ const sitemap=await (await request.get('/sitemap.xml')).text();
+ expect((sitemap.match(/<loc>/g)||[]).length).toBe(26);
+ for(const slug of site.poemOrder)expect(sitemap).toContain('/poems/'+slug+'</loc>');
+ expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://imonmyway.vercel.app/sitemap.xml');
+ const data=await (await request.get('/api/content.json')).json();expect(data.poems.length).toBe(23);expect(data.articles.length).toBe(1);
+ expect((await request.get('/poems/nonexistent')).status()).toBe(404);
+});

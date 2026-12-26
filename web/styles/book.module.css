@@ -1,0 +1,21 @@
+@font-face{font-family:Itaka;src:url(/fonts/itaka-serif.ttf) format("truetype");font-display:swap}.bookPage, .bookPage :global(*){box-sizing:border-box}
+.bookPage{--bg:#faf7f0;--ink:#232a2f;--accent:#86462f;--font:20px;--edge:#827d7350;scroll-padding-top:85px}
+.bookPage.dark{--bg:#111619;--ink:#e9e4d8;--accent:#efaf90;--edge:#ffffff30;color-scheme:dark}
+.bookPage{margin:auto;background:var(--bg);color:var(--ink);font:var(--font)/1.63 Georgia,"Times New Roman",serif}
+.bookPage :global(header){position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--edge);z-index:5}
+.bookPage :global(nav){max-width:1010px;padding:10px 16px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.bookPage :global(a){color:inherit;text-underline-offset:4px}.bookPage :global(button), .bookPage :global(nav a), .bookPage :global(summary){font:500 15px/1.3 Arial,sans-serif;background:none;color:inherit;cursor:pointer;border:0;padding:10px 9px;border-radius:6px;text-decoration:none}
+.bookPage :global(button:hover), .bookPage :global(nav a:hover), .bookPage :global(summary:hover){background:var(--edge)}.bookPage :global(button:focus-visible), .bookPage :global(a:focus-visible), .bookPage :global(summary:focus-visible){outline:2px solid var(--accent)}
+.bookPage :global(details summary){list-style:none}.bookPage :global(summary::-webkit-details-marker){display:none}.bookPage :global(details div){position:absolute;left:50%;transform:translateX(-50%);top:100%;width:min(560px,95vw);max-height:72vh;overflow:auto;border:1px solid var(--edge);background:var(--bg);padding:9px;box-shadow:0 20px 55px #0002}
+.bookPage :global(details a){display:block}.bookPage :global(nav>a){margin-right:auto}.bookPage :global(main){max-width:725px;padding:0 26px 10vh;margin:auto;overflow-wrap:break-word}
+.bookPage :global(#start){text-align:center;margin:10vh auto 4em}.bookPage :global(#start img){width:min(196px,52vw);height:auto;box-shadow:0 13px 30px #0003}
+.bookPage :global(h1), .bookPage :global(h2), .bookPage :global(h3){font:normal 2.15em/1.06 Itaka,Georgia,serif;text-align:center;letter-spacing:-.02em;text-wrap:balance;margin:1.3em 0 .8em}
+.bookPage :global(h1){margin:.5em 0 .35em;font-size:2.6em}.bookPage :global(h3){font-size:1.5em}.bookPage :global(h2){padding-top:1em;border-top:1px solid var(--edge);margin-top:2.8em}
+.bookPage :global(p){margin:0;text-indent:1.3em}.bookPage :global(p:first-child), .bookPage :global(h2+p), .bookPage :global(h3+p), .bookPage :global(.mark+p), .bookPage :global(.verse+p), .bookPage :global(header p), .bookPage :global(#start p), .bookPage :global(.note), .bookPage :global(.info p), .bookPage :global(.voice), .bookPage :global(.scene){text-indent:0}.bookPage :global(sup){line-height:0;font-size:.68em;color:var(--accent)}.bookPage :global(.scene), .bookPage :global(.mark){text-align:center;color:var(--accent);margin:1.45em auto;font-style:italic;text-indent:0}.bookPage :global(.verse){font-style:italic;white-space:pre-wrap;text-indent:0;font-size:.92em;padding-left:1.25em;text-indent:-1.25em;margin:1em 0}
+.bookPage :global(.voice){color:var(--accent);margin-top:1em;font-weight:bold}.bookPage :global(.note), .bookPage :global(.info p){font-size:.86em;line-height:1.45;margin-bottom:1em}.bookPage :global(.info){margin-top:5em;border-top:1px solid var(--edge);padding-top:2em}
+.bookPage :global(#progress){height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.bookPage :global(blockquote){margin:1.5em 0 1em 12%;text-align:right;font-style:italic;white-space:pre-line}
+@media(max-width:540px){.bookPage :global(nav){padding:9px 8px;gap:0}.bookPage :global(nav a), .bookPage :global(button), .bookPage :global(summary){font-size:14px;padding:10px 8px}.bookPage :global(main){padding:0 19px 70px}.bookPage :global(h1){font-size:2.1em}.bookPage :global(h2){font-size:1.76em}.bookPage :global(.verse){font-size:.88em}}
+
+.bookPage {min-height:100vh;}
+:global(html):has(.bookPage) {scroll-padding-top:85px;}
