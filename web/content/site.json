@@ -472,7 +472,8 @@
             "menya-net",
             "drakar",
             "mir-ne-dozhdavshis",
-            "rassvet"
+            "rassvet",
+            "do-rassveta"
           ]
         }
       ]
@@ -555,7 +556,8 @@
     "menya-net",
     "drakar",
     "mir-ne-dozhdavshis",
-    "rassvet"
+    "rassvet",
+    "do-rassveta"
   ],
   "footer": {
     "author": "Юрий Ефименко / Yurii Yefimenko",
