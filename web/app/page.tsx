@@ -5,6 +5,8 @@ import {JsonLd,pageMetadata} from '../lib/seo';
 import {HomeMotion} from '../components/HomeMotion';
 import {HomeNavigation} from '../components/HomeNavigation';
 import {Hero} from '../components/Hero';
+import {Essays} from '../components/Essays';
+import essays from '../content/essays.json';
 import {NoirCanvas} from '../components/NoirCanvas';
 import {QuoteCarousel,CopyContact} from '../components/QuoteAndCopy';
 export const metadata=pageMetadata(site.seo,'/');
@@ -28,5 +30,5 @@ function Poetry({all}:{all:Poem[]}){
 }
 export default function Home(){
  const all=poems();
- return <HomeMotion slugs={site.poemOrder}><JsonLd name={site.author} description={site.seo.ogDescription} route="/" kind="Person"/><HomeNavigation/><main><Hero/><Literature/><InnerWork/><Section id="view" view><Rows items={s.view.rows}/></Section><Section id="craft"><p className="lede rv">{s.craft.lead}</p><Grid items={s.craft.cards} three/></Section><Section id="philosophy"><Grid items={s.philosophy.cards} three thinker/><p className="sub rv">{s.philosophy.readingLabel}</p><Rows items={s.philosophy.rows}/><QuoteCarousel/></Section><Section id="science"><p className="lede rv">{s.science.lead}</p><Rows items={s.science.rows}/></Section><Poetry all={all}/><Section id="projects"><Grid items={s.projects.cards}/></Section><Section id="contact"><CopyContact/></Section></main><footer><div className="in"><span className="mono">© {new Date().getFullYear()} {site.footer.author}</span><a className="mono" href="#home" style={{textDecoration:'none'}}>{site.footer.top}</a></div></footer></HomeMotion>;
+ return <HomeMotion slugs={site.poemOrder}><JsonLd name={site.author} description={site.seo.ogDescription} route="/" kind="Person"/><HomeNavigation/><main><Hero/><Literature/><InnerWork/><Section id="view" view><Essays items={essays.view}/></Section><Section id="craft"><p className="lede rv">{s.craft.lead}</p><Essays items={essays.craft}/></Section><Section id="philosophy"><Grid items={s.philosophy.cards} three thinker/><p className="sub rv">Путь мысли и литературы</p><Essays items={essays.philosophy}/><QuoteCarousel/></Section><Section id="science"><p className="lede rv">{s.science.lead}</p><Essays items={essays.science}/></Section><Poetry all={all}/><Section id="projects"><Grid items={s.projects.cards}/></Section><Section id="contact"><CopyContact/></Section></main><footer><div className="in"><span className="mono">© {new Date().getFullYear()} {site.footer.author}</span><a className="mono" href="#home" style={{textDecoration:'none'}}>{site.footer.top}</a></div></footer></HomeMotion>;
 }

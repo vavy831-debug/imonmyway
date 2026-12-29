@@ -320,3 +320,9 @@
 .homePage {min-height:100vh;}
 /* Keep the legacy border-box grid even when the CSS optimizer merges root declarations. */
 .homePage :global(*:not(html)) { box-sizing: border-box; }
+/* A quiet, warm glow evokes incense without obstructing content. */
+.homePage :global(.hero) {isolation:isolate;}
+.homePage :global(.hero::after) {content:'';position:absolute;z-index:0;pointer-events:none;inset:0;background:radial-gradient(ellipse at 75% 68%,rgba(135,101,67,.10),transparent 45%);opacity:.6;animation:incenseGlow 12s ease-in-out infinite alternate;}
+.homePage :global(.hero .in), .homePage :global(.hero-portrait) {z-index:1;}
+@keyframes incenseGlow {from{opacity:.3}to{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.homePage :global(.hero::after){animation:none;opacity:.5}}
